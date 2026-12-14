@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: getway
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 43.143.73.251:8848
+    getway:
+      routes:
