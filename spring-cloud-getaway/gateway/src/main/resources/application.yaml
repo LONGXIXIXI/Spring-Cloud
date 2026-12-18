@@ -1,0 +1,41 @@
+server:
+  port: 10030
+spring:
+  application:
+    name: gateway
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 43.143.73.251:8848
+    gateway:
+      metrics:
+        enabled: true
+      routes:
+        - id: product-service
+          uri: lb://product-service
+          predicates:
+            - Path=/product/**
+          filters:
+            - name: Custom
+              args:
+                name: custom filter
+        - id: order-service
+          uri: lb://order-service
+          predicates:
+            - Path=/order/**,/feign/**
+          filters:
+            - AddRequestParameter=userName, bite
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+    shutdown:
+      enabled: true
+
+logging:
+  pattern:
+    console: '%d{MM-dd HH:mm:ss.SSS} %c %M %L [%thread] %m%n'
